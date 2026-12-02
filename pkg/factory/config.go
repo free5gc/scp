@@ -83,6 +83,7 @@ type Info struct {
 }
 
 type Configuration struct {
+	Db              *DbConfig      `yaml:"db,omitempty" valid:"-"`
 	ReadIdleTimeout *time.Duration `yaml:"readIdleTimeout,omitempty" valid:"optional"`
 	PingTimeout     *time.Duration `yaml:"pingTimeout,omitempty" valid:"optional"`
 	IdleTimeout     *time.Duration `yaml:"idleTimeout,omitempty" valid:"optional"`
@@ -115,6 +116,9 @@ type Logger struct {
 }
 
 func (c *Configuration) validate() (bool, error) {
+	if _, err := c.DatabaseConfig(); err != nil {
+		return false, govalidator.Errors{err}
+	}
 	if sbi := c.Sbi; sbi != nil {
 		if result, err := sbi.validate(); err != nil {
 			return result, err
@@ -201,8 +205,15 @@ func (c *Config) Print() {
 	c.RLock()
 	defer c.RUnlock()
 
-	spew.Config.Indent = "\t"
-	str := spew.Sdump(c.Configuration)
+	configuration := c.Configuration
+	if configuration != nil && configuration.Db != nil {
+		// Connection strings can carry credentials in both userinfo and query options.
+		printable := *configuration
+		printable.Db = &DbConfig{Type: configuration.Db.Type, EnsureIndexes: configuration.Db.EnsureIndexes}
+		configuration = &printable
+	}
+	printer := spew.ConfigState{Indent: "\t"}
+	str := printer.Sdump(configuration)
 	logger.CfgLog.Infof("==================================================")
 	logger.CfgLog.Infof("%s", str)
 	logger.CfgLog.Infof("==================================================")
