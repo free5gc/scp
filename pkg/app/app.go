@@ -2,6 +2,7 @@ package app
 
 import (
 	"context"
+	"fmt"
 	"io"
 	"os"
 	"sync"
@@ -9,6 +10,8 @@ import (
 
 	"github.com/free5gc/openapi"
 	scp_context "github.com/free5gc/scp/internal/context"
+	"github.com/free5gc/scp/internal/db"
+	"github.com/free5gc/scp/internal/db/dbfactory"
 	"github.com/free5gc/scp/internal/logger"
 	"github.com/free5gc/scp/internal/sbi"
 	"github.com/free5gc/scp/internal/sbi/consumer"
@@ -18,6 +21,7 @@ import (
 )
 
 type ScpApp struct {
+	store  db.ScpDbOperation
 	ctx    context.Context
 	cancel context.CancelFunc
 	wg     sync.WaitGroup
@@ -47,10 +51,21 @@ func NewApp(cfg *factory.Config, tlsKeyLogPath string) (*ScpApp, error) {
 	if scp.consumer, err = consumer.NewConsumer(scp); err != nil {
 		return nil, err
 	}
-	if scp.proc, err = processor.NewProcessor(scp); err != nil {
+	dbConfig, err := cfg.Configuration.DatabaseConfig()
+	if err != nil {
+		return nil, err
+	}
+	dbCtx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
+	defer cancel()
+	if scp.store, err = dbfactory.Open(dbCtx, dbConfig); err != nil {
+		return nil, fmt.Errorf("initialize SCP database: %w", err)
+	}
+	if scp.proc, err = processor.NewProcessor(scp, scp.store); err != nil {
+		scp.closeDatabase()
 		return nil, err
 	}
 	if scp.sbiServer, err = sbi.NewServer(scp, tlsKeyLogPath); err != nil {
+		scp.closeDatabase()
 		return nil, err
 	}
 	return scp, nil
@@ -118,7 +133,19 @@ func (a *ScpApp) SetReportCaller(reportCaller bool) {
 	logger.Log.SetReportCaller(reportCaller)
 }
 
+func (a *ScpApp) closeDatabase() {
+	if a.store == nil {
+		return
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	if err := a.store.Close(ctx); err != nil {
+		logger.MainLog.Errorf("close SCP database: %v", err)
+	}
+}
+
 func (a *ScpApp) Run(parent context.Context) error {
+	defer a.closeDatabase()
 	if parent == nil {
 		parent = context.Background()
 	}

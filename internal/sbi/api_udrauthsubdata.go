@@ -4,6 +4,7 @@ import (
 	"net/http"
 
 	"github.com/free5gc/openapi/models"
+	"github.com/free5gc/scp/internal/db"
 	"github.com/free5gc/scp/internal/util"
 	"github.com/gin-gonic/gin"
 )
@@ -63,7 +64,7 @@ func (s *Server) HandleCreateAuthenticationStatus(gc *gin.Context) {
 	if err != nil {
 		return
 	}
-	var authEvent models.Udm_UEAU_AuthEvent
+	var authEvent db.AuthenticationStatus
 	if err := s.deserializeData(gc, &authEvent, contentType); err != nil {
 		return
 	}

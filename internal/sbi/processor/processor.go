@@ -7,6 +7,7 @@ import (
 	"github.com/free5gc/openapi"
 	"github.com/free5gc/openapi/models"
 	scp_context "github.com/free5gc/scp/internal/context"
+	"github.com/free5gc/scp/internal/db"
 	"github.com/free5gc/scp/internal/sbi/consumer"
 	"github.com/free5gc/scp/pkg/factory"
 )
@@ -19,7 +20,7 @@ type scp interface {
 
 type Processor struct {
 	scp
-	authenticationStatusStore AuthenticationStatusStore
+	store db.ScpDbOperation
 }
 
 type HandlerResponse struct {
@@ -29,14 +30,8 @@ type HandlerResponse struct {
 	Body        interface{}
 }
 
-func NewProcessor(scp scp) (*Processor, error) {
-	return &Processor{scp: scp, authenticationStatusStore: mongoAuthenticationStatusStore{}}, nil
-}
-
-func (p *Processor) SetAuthenticationStatusStore(store AuthenticationStatusStore) {
-	if store != nil {
-		p.authenticationStatusStore = store
-	}
+func NewProcessor(scp scp, store db.ScpDbOperation) (*Processor, error) {
+	return &Processor{scp: scp, store: store}, nil
 }
 
 func response(status int, body interface{}) *HandlerResponse {

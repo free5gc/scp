@@ -1,13 +1,10 @@
 package util
 
 import (
-	"encoding/json"
 	"net/http"
 
 	"github.com/free5gc/openapi/models"
-	"github.com/free5gc/scp/internal/logger"
 	"github.com/gin-gonic/gin"
-	"go.mongodb.org/mongo-driver/bson"
 )
 
 const (
@@ -29,17 +26,4 @@ func EmptyUeIdProblemJson(c *gin.Context) {
 		Detail: "ueId is required",
 	}
 	GinProblemJson(c, problemDetail)
-}
-
-func ToBsonM(data interface{}) bson.M {
-	tmp, err := json.Marshal(data)
-	if err != nil {
-		logger.DetectorLog.Error(err)
-	}
-	putData := bson.M{}
-	err = json.Unmarshal(tmp, &putData)
-	if err != nil {
-		logger.DetectorLog.Error(err)
-	}
-	return putData
 }
