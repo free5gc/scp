@@ -18,8 +18,8 @@ github.com/evanphx/json-patch/v5 v5.9.0 h1:kcBlZQbplgElYIlo/n1hJbls2z/1awpXxpRi0
 github.com/evanphx/json-patch/v5 v5.9.0/go.mod h1:VNkHZ/282BpEyt/tObQO8s5CMPmYYq14uClGH4abBuQ=
 github.com/felixge/httpsnoop v1.0.4 h1:NFTV2Zj1bL4mc9sqWACXbQFVBBg2W3GPvqp8/ESS2Wg=
 github.com/felixge/httpsnoop v1.0.4/go.mod h1:m8KPJKqk1gH5J9DgRY2ASl2lWCfGKXixSwevea8zH2U=
-github.com/free5gc/openapi v1.3.1-0.20261123104051-bc062c4e038c h1:3nxYWunLBZQVIuHhyV64xT14GVu7pflStDCaJ7v6EVQ=
-github.com/free5gc/openapi v1.3.1-0.20261123104051-bc062c4e038c/go.mod h1:ixcBUsgwkQBAT/4peVVB0daqxk0qv6V8zOMSFvhKVfo=
+github.com/free5gc/openapi v1.3.1 h1:89qDSZQEO2F5yxpZve4u8u3nJWsPgEfotjifplFl3bk=
+github.com/free5gc/openapi v1.3.1/go.mod h1:ixcBUsgwkQBAT/4peVVB0daqxk0qv6V8zOMSFvhKVfo=
 github.com/free5gc/util v1.4.1 h1:NrIO2VjiGc4XlkGjuHkdFq4LNdpMdvF2FhOK8hfIJP4=
 github.com/free5gc/util v1.4.1/go.mod h1:BKve0a2Zc9/31J3mh+bI/81TvqqALjX1VJ7qVTdwc10=
 github.com/gabriel-vasile/mimetype v1.4.12 h1:e9hWvmLYvtp846tLHam2o++qitpguFiYCKbn0w9jyqw=
