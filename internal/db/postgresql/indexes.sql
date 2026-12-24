@@ -1,0 +1,1 @@
+-- The ue_id primary key already serves the authentication status lookup.

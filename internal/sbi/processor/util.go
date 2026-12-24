@@ -2,13 +2,11 @@ package processor
 
 import (
 	"context"
-	"fmt"
 	"net/http"
 
 	"github.com/free5gc/openapi/models"
-	"github.com/free5gc/scp/internal/util"
-	"github.com/free5gc/util/mongoapi"
-	"go.mongodb.org/mongo-driver/bson"
+	"github.com/free5gc/scp/internal/db"
+	"github.com/free5gc/scp/internal/logger"
 )
 
 const (
@@ -30,35 +28,24 @@ type AuthProcedureInfo struct {
 	AuthenticationVector models.Udm_UEAU_AuthenticationVector
 }
 
-type AuthenticationStatusStore interface {
-	Upsert(ctx context.Context, collection, ueID string, data bson.M) error
-}
-
-type mongoAuthenticationStatusStore struct{}
-
-func (mongoAuthenticationStatusStore) Upsert(
-	_ context.Context,
-	collection, ueID string,
-	data bson.M,
-) error {
-	filter := bson.M{"ueId": ueID}
-	data["ueId"] = ueID
-	_, err := mongoapi.RestfulAPIPutOne(collection, filter, data)
-	return err
-}
-
 func (p *Processor) CreateAuthenticationStatusProcedure(
 	ctx context.Context,
 	ueID string,
-	authEvent models.Udm_UEAU_AuthEvent,
+	authEvent db.AuthenticationStatus,
 ) *HandlerResponse {
-	const collection = "subscriptionData.authenticationData.authenticationStatus"
-	data := util.ToBsonM(authEvent)
-	if err := p.authenticationStatusStore.Upsert(ctx, collection, ueID, data); err != nil {
+	if p.store == nil {
+		return response(http.StatusServiceUnavailable, &models.ProblemDetails{
+			Status: http.StatusServiceUnavailable,
+			Cause:  "SYSTEM_FAILURE",
+			Detail: "SCP authentication status database is not configured",
+		})
+	}
+	if err := p.store.PutAuthenticationStatus(ctx, ueID, &authEvent); err != nil {
+		logger.DetectorLog.Errorf("store authentication status: %v", err)
 		return response(http.StatusInternalServerError, &models.ProblemDetails{
 			Status: http.StatusInternalServerError,
 			Cause:  "SYSTEM_FAILURE",
-			Detail: fmt.Sprintf("store authentication status: %v", err),
+			Detail: "store authentication status failed",
 		})
 	}
 	return &HandlerResponse{Status: http.StatusNoContent}
