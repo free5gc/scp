@@ -20,8 +20,8 @@ github.com/felixge/httpsnoop v1.0.4 h1:NFTV2Zj1bL4mc9sqWACXbQFVBBg2W3GPvqp8/ESS2
 github.com/felixge/httpsnoop v1.0.4/go.mod h1:m8KPJKqk1gH5J9DgRY2ASl2lWCfGKXixSwevea8zH2U=
 github.com/free5gc/openapi v1.3.1-0.20261123104051-bc062c4e038c h1:3nxYWunLBZQVIuHhyV64xT14GVu7pflStDCaJ7v6EVQ=
 github.com/free5gc/openapi v1.3.1-0.20261123104051-bc062c4e038c/go.mod h1:ixcBUsgwkQBAT/4peVVB0daqxk0qv6V8zOMSFvhKVfo=
-github.com/free5gc/util v1.4.1-0.20261118044530-a14766fe79d2 h1:7heQWP9a8p9wg1UczgKz4ZkxsdOZerLVRxt6xm4cKDg=
-github.com/free5gc/util v1.4.1-0.20261118044530-a14766fe79d2/go.mod h1:BKve0a2Zc9/31J3mh+bI/81TvqqALjX1VJ7qVTdwc10=
+github.com/free5gc/util v1.4.1 h1:NrIO2VjiGc4XlkGjuHkdFq4LNdpMdvF2FhOK8hfIJP4=
+github.com/free5gc/util v1.4.1/go.mod h1:BKve0a2Zc9/31J3mh+bI/81TvqqALjX1VJ7qVTdwc10=
 github.com/gabriel-vasile/mimetype v1.4.12 h1:e9hWvmLYvtp846tLHam2o++qitpguFiYCKbn0w9jyqw=
 github.com/gabriel-vasile/mimetype v1.4.12/go.mod h1:d+9Oxyo1wTzWdyVUPMmXFvp4F9tea18J8ufA774AB3s=
 github.com/gin-contrib/cors v1.7.6 h1:3gQ8GMzs1Ylpf70y8bMw4fVpycXIeX1ZemuSQIsnQQY=
